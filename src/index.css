@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./components/ui/jet-set.css";
+@source not "../public";
+@source not "../.tmp";
+@source not "../tests";

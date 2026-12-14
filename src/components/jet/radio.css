@@ -1,0 +1,101 @@
+.jet-radio {
+  --radio-ink: #101010;
+  --radio-accent: #ffdb00;
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+  position: relative;
+  width: min(242px, 100%);
+  box-sizing: border-box;
+  min-height: 62px;
+  padding: 8px 7px 8px 15px;
+  gap: 10px;
+  color: #fff;
+  text-align: left;
+}
+
+.jet-radio::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 3px;
+  background: var(--radio-ink);
+  transform: skewX(-6deg);
+  box-shadow: 3px 3px 0 var(--radio-accent);
+}
+
+.jet-radio button {
+  display: grid;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: none;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.jet-radio button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.jet-radio button:active { scale: 0.94; }
+.jet-radio-play { background: var(--radio-accent); color: var(--radio-ink); }
+.jet-radio-play:hover { background: #fff; }
+.jet-radio[data-playing="false"] .jet-radio-play svg { margin-left: 2px; }
+.jet-radio-next { background: transparent; color: #fff; }
+.jet-radio-next:hover { color: var(--radio-accent); }
+
+.jet-radio-info {
+  display: grid;
+  gap: 3px;
+  text-transform: uppercase;
+  line-height: 1;
+  flex: 1;
+  min-width: max-content;
+}
+
+.jet-radio-station {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  color: var(--radio-accent);
+  font: 800 9px/1 var(--font-mono, monospace);
+  letter-spacing: 0.035em;
+}
+
+.jet-radio-track {
+  font: italic 800 20px/1 var(--font-display, Impact, sans-serif);
+  font-synthesis: style;
+  letter-spacing: 0.025em;
+}
+
+.jet-radio-eq {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-right: -6px;
+  height: 26px;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--radio-accent);
+}
+
+.jet-radio-eq i {
+  height: 100%;
+  flex: 0 0 2px;
+  background: currentColor;
+  transform: scaleY(0.23);
+}
+
+.jet-radio-eq i:nth-child(2n) { transform: scaleY(0.56); }
+.jet-radio-eq i:nth-child(3n) { transform: scaleY(0.37); }
+.jet-radio-eq i:nth-child(4n) { transform: scaleY(0.85); }
+
+@media (prefers-reduced-motion: reduce) {
+  .jet-radio-eq i { transform: scaleY(0.45) !important; }
+  .jet-radio button:active { scale: none; }
+}
